@@ -1,0 +1,45 @@
+# Ralph Runner Configuration - Go Example
+version: "1.0"
+
+project:
+  name: "go-example"
+  description: "Example Go project for Ralph Runner"
+  language: "go"
+
+ai:
+  backend: "claude"
+  flags: "-p --dangerously-skip-permissions"
+
+verification:
+  preset: "go"
+  max_retries: 3
+  timeout: 300
+
+prompts:
+  base: ".ralph/prompts/base-prompt.md"
+
+tasks:
+  file: ".ralph/tasks.json"
+
+phases:
+  enabled: true
+  plans_dir: "./plans"
+
+learning:
+  enabled: true
+  dir: ".ralph/learnings"
+  inject_last: 10
+
+commit:
+  enabled: true
+  after_task: true
+  message_template: "feat({phase}): complete task {task_id} - {task_title}"
+
+failure:
+  mode: "pause"
+  max_retries: 2
+
+output:
+  terminal: true
+  log_file: true
+  log_dir: ".ralph/logs"

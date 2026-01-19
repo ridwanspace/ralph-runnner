@@ -1,0 +1,47 @@
+{
+    "version": "1.0",
+    "project": "go-example",
+    "phases": [
+        {
+            "id": "phase1",
+            "name": "Core Domain",
+            "plan_file": "plans/01-core-domain.md",
+            "categories": [
+                {
+                    "id": "1",
+                    "name": "User Module",
+                    "tasks": [
+                        {
+                            "id": "1.1",
+                            "title": "Create User Domain Model",
+                            "description": "Create internal/domain/user.go with User struct including ID (uuid.UUID), Email, Name, CreatedAt, UpdatedAt. Add json and db struct tags.",
+                            "status": "pending",
+                            "depends_on": [],
+                            "retries": 0
+                        },
+                        {
+                            "id": "1.2",
+                            "title": "Create User Repository Interface",
+                            "description": "Create internal/domain/user_repository.go with UserRepository interface defining Create, GetByID, GetByEmail, Update, Delete methods.",
+                            "status": "pending",
+                            "depends_on": [
+                                "1.1"
+                            ],
+                            "retries": 0
+                        },
+                        {
+                            "id": "1.3",
+                            "title": "Implement PostgreSQL User Repository",
+                            "description": "Create internal/repository/postgres/user_repo.go implementing UserRepository interface with parameterized SQL queries.",
+                            "status": "pending",
+                            "depends_on": [
+                                "1.2"
+                            ],
+                            "retries": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "project": "my-project",
+  "phases": [
+    {
+      "id": "phase1",
+      "name": "Phase 1: Setup",
+      "plan_file": null,
+      "categories": [
+        {
+          "id": "1",
+          "name": "Initial Setup",
+          "tasks": [
+            {
+              "id": "1.1",
+              "title": "First Task",
+              "description": "Description of what this task accomplishes. Be specific about:\n- Files to create or modify\n- Expected behavior\n- Acceptance criteria",
+              "status": "pending",
+              "depends_on": [],
+              "retries": 0
+            },
+            {
+              "id": "1.2",
+              "title": "Second Task",
+              "description": "This task depends on 1.1 completing first.",
+              "status": "pending",
+              "depends_on": ["1.1"],
+              "retries": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
